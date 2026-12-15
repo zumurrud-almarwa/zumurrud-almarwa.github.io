@@ -126,7 +126,7 @@ const go=document.getElementById('go'),framed=window.top!==window;
 const lead=document.getElementById('lead');let pend=null,saved='';try{saved=localStorage.getItem('zp')||''}catch(e){}
 function goWA(m,pos,ph){const u=link(m);fire(m,pos,ph);if(go&&!framed){go.classList.add('on');setTimeout(()=>{location.href=u},900);setTimeout(()=>go.classList.remove('on'),4000)}else{window.open(u,'_blank')}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-wa]');if(!a)return;a.href=link(a.dataset.wa);
-  if(lead&&!saved){e.preventDefault();pend=a;lead.classList.add('on');setTimeout(()=>document.getElementById('ph').focus(),250);return}
+  if(lead){e.preventDefault();pend=a;if(saved)document.getElementById('ph').value=saved;lead.classList.add('on');setTimeout(()=>document.getElementById('ph').focus(),250);return}
   if(lead||go){e.preventDefault();goWA(a.dataset.wa,a.dataset.pos,saved)}else fire(a.dataset.wa,a.dataset.pos)});
 if(lead){
   const f=document.getElementById('lf'),ph=document.getElementById('ph'),er=document.getElementById('er');
