@@ -71,6 +71,8 @@ body{background:#0B2A1F;color:#0B2A1F}
 </style>
 <!-- Snap Pixel -->
 <script>(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};a.queue=[];var s='script';var r=t.createElement(s);r.async=!0;r.src=n;var u=t.getElementsByTagName(s)[0];u.parentNode.insertBefore(r,u);})(window,document,'https://sc-static.net/scevent.min.js');snaptr('init','75de1fc1-8c33-4369-8608-53892e4c8e39');snaptr('track','PAGE_VIEW');</script>
+<!-- TikTok Pixel -->
+<script>!function (w, d, t) {w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};ttq.load('DCGJ4RJC77U9GTGP3LVG');ttq.page();}(window, document, 'ttq');</script>
 </head><body>
 
 <div class="app">
@@ -118,7 +120,7 @@ function fire(m,pos){
   const d={phone:arguments[2]||'',source:src||'direct',medium:med,campaign:cmp,content:cnt,code:code,model:m||'',button:pos||'',page:CFG.page,visitor:vid,device:/iPhone|iPad|Android/i.test(navigator.userAgent)?'جوال':'كمبيوتر'};
   if(CFG.hook){try{navigator.sendBeacon(CFG.hook,new Blob([JSON.stringify(d)],{type:'text/plain'}))}catch(e){}}
   try{window.fbq&&fbq('track','Contact')}catch(e){}
-  try{window.ttq&&ttq.track('Contact')}catch(e){}
+  try{const q=arguments[2]||'';if(window.ttq){if(q)ttq.identify({phone_number:'+966'+q.replace(/^0/,'')});ttq.track('Contact',{content_name:'zumurrud_whatsapp'})}}catch(e){}
   try{const p=arguments[2]||'';window.snaptr&&snaptr('track','SIGN_UP',Object.assign({sign_up_method:'whatsapp'},p?{user_phone_number:'+966'+p.replace(/^0/,'')}:{}))}catch(e){}
 }
 function wire(){for(const a of document.querySelectorAll('[data-wa]')){a.href=link(a.dataset.wa);a.target='_blank';a.rel='noopener'}}
