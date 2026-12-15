@@ -140,6 +140,15 @@ if(lead){
     er.hidden=true;saved='0'+v;try{localStorage.setItem('zp',saved)}catch(x){}
     lead.classList.remove('on');goWA(pend?pend.dataset.wa:'',pend?pend.dataset.pos:'',saved)});
 }
+/* تتبع رحلة الزائر v1 (15/12): كل خطوة تنسجل في تبويب «الرحلة» بالشيت */
+const T0=Date.now(),ua=navigator.userAgent,app=/Snapchat/i.test(ua)?'سناب':/musical_ly|BytedanceWebview|TikTok/i.test(ua)?'تيك توك':/Instagram/i.test(ua)?'انستقرام':/FBAN|FBAV/i.test(ua)?'فيسبوك':'متصفح';
+const sent={};function step(ev,pos,once){if(once){if(sent[ev])return;sent[ev]=1}if(!CFG.hook)return;const d={ev:ev,source:src||'direct',campaign:cmp,content:cnt,visitor:vid,device:/iPhone|iPad|Android/i.test(ua)?'جوال':'كمبيوتر',button:pos||'',t:Math.round((Date.now()-T0)/1000),app:app};try{navigator.sendBeacon(CFG.hook,new Blob([JSON.stringify(d)],{type:'text/plain'}))}catch(e){}}
+step('visit','',1);
+addEventListener('scroll',()=>{const h=document.documentElement,r=(scrollY+innerHeight)/h.scrollHeight;if(r>.5)step('scroll50','',1);if(r>.9)step('scroll90','',1)},{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-wa]');if(a&&lead)step('modal',a.dataset.pos||'');if(lead&&lead.classList.contains('on')&&(e.target===lead||e.target.closest('.x')))step('close',pend?pend.dataset.pos:'')},true);
+{const ph0=document.getElementById('ph'),lf0=document.getElementById('lf');
+ if(ph0)ph0.addEventListener('input',()=>step('typing','',1));
+ if(lf0)lf0.addEventListener('submit',()=>setTimeout(()=>{const er0=document.getElementById('er');step(er0&&!er0.hidden?'invalid':'submit',pend?pend.dataset.pos:'')},0));}
 window.zWire=wire; wire();
 /* زر ثابت يظهر بعد الهيرو */
 const bar=document.querySelector('.bar'),hero=document.querySelector('.hero');
